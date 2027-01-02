@@ -18,6 +18,11 @@ photography companion to [unasaleansa.com](https://unasaleansa.com/).
   Navigate with the arrow buttons, keyboard arrows, or touch swipe;
   `Esc` closes. Full screen is available from a button on desktop and
   a double tap on mobile.
+- **Links per photograph** — every photograph has its own address,
+  built from its description: `#mirror-selfie`, `#obelix-sea-view-2`
+  and so on. Opening a link goes straight to that photograph; clicking
+  a tile updates the address, the browser Back button closes the
+  lightbox, and the copy button in the lightbox copies the link.
 - **Black-and-white toggle** — one button switches the mosaic between
   color and monochrome. The lightbox always stays in color.
 - **Responsive** — the grid adapts from a six-column desktop layout to
@@ -84,7 +89,10 @@ photographs so navigation feels instant.
    - `src` — the 800 px variant; the other sizes are derived from
      this name.
    - `place` — a short label shown while hovering on desktop.
-   - `description` — one line shown in the lightbox.
+   - `description` — one line shown in the lightbox, and the source of
+    the photograph's link (`#tilde-description`; a repeated description
+    gets `-2`, `-3`, ...). The link falls back to `title` if present,
+    then the file name, when the description is empty.
 
 3. Commit and push. GitHub Pages republishes automatically.
 

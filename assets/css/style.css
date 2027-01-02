@@ -274,13 +274,55 @@ button {
    locked to the frame (width 0 + min-width 100%) so long text
    wraps instead of widening past the photograph. */
 .lb-meta {
+  position: relative;
   align-self: stretch;
   width: 0;
   min-width: 100%;
   margin-top: 2px;
+  padding-right: 44px;
   color: var(--lb-ink);
   font-size: 15px;
   line-height: 1.4;
+}
+
+/* Copy-link button at the right end of the description row.
+   The 44px touch area is centered on the 21px text line and
+   absolutely placed so it adds no height to the frame. */
+.lb-copy {
+  position: absolute;
+  right: 0;
+  top: -11px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--lb-ink);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.lb-copy:hover,
+.lb-copy:focus-visible { opacity: 1; }
+
+.lb-copy:focus:not(:focus-visible) { outline: none; }
+
+.lb-copy .lb-copy-check { display: none; }
+.lb-copy[data-copied="true"] .lb-copy-icon { display: none; }
+.lb-copy[data-copied="true"] .lb-copy-check { display: block; }
+
+/* Screen-reader announcement for the copy result. */
+.lb-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Social link overlaid at the bottom center of the
@@ -468,7 +510,8 @@ button {
     max-height: none;
   }
   .lb-meta {
-    padding-inline: 16px;
+    padding-left: 16px;
+    padding-right: 60px;
     font-size: 13px;
   }
   .lb-instagram { font-size: 13px; }
@@ -484,5 +527,5 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .tile, .tile img, .bw-toggle, .site-head, .lightbox, .lb-img, .lb-instagram,
-  .lb-close, .lb-fullscreen, .lb-prev, .lb-next { transition: none; }
+  .lb-close, .lb-fullscreen, .lb-prev, .lb-next, .lb-copy { transition: none; }
 }
