@@ -413,7 +413,14 @@ button {
 @media (max-width: 640px) {
   :root { --edge: 16px; }
 
-  .site-head { gap: 8px; }
+  /* Mobile header hides while scrolling down and returns on
+     scroll up (main.js toggles body.head-hidden). The header
+     stays in flow, so the mosaic does not jump. */
+  .site-head {
+    gap: 8px;
+    transition: transform 0.3s ease;
+  }
+  body.head-hidden .site-head { transform: translateY(-100%); }
   /* With the lightbox open, the mobile header hides instead
      of showing faintly through the backdrop. */
   body.lightbox-open .site-head { visibility: hidden; }
@@ -476,6 +483,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .tile img, .bw-toggle, .lightbox, .lb-img, .lb-instagram,
+  .tile, .tile img, .bw-toggle, .site-head, .lightbox, .lb-img, .lb-instagram,
   .lb-close, .lb-fullscreen, .lb-prev, .lb-next { transition: none; }
 }

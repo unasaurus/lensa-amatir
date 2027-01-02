@@ -20,6 +20,46 @@
     var bw = mosaic.classList.toggle("bw");
     bwToggle.setAttribute("aria-pressed", bw ? "true" : "false");
   });
+  /* Mobile header: hide while scrolling down, show again on
+     scroll up or near the top. Desktop keeps the sticky header.
+     Small movements accumulate before toggling, so the header
+     does not flicker on jitter. */
+  var siteHead = document.querySelector(".site-head");
+  var lastScrollY = window.scrollY;
+  var headTicking = false;
+  var updateHead = function () {
+    headTicking = false;
+    var y = window.scrollY;
+    if (window.innerWidth > 640 ||
+        document.body.classList.contains("lightbox-open")) {
+      document.body.classList.remove("head-hidden");
+      lastScrollY = y;
+      return;
+    }
+    var delta = y - lastScrollY;
+    if (y <= 80) {
+      document.body.classList.remove("head-hidden");
+      lastScrollY = y;
+    } else if (delta > 8) {
+      document.body.classList.add("head-hidden");
+      lastScrollY = y;
+    } else if (delta < -8) {
+      document.body.classList.remove("head-hidden");
+      lastScrollY = y;
+    }
+  };
+  var queueHead = function () {
+    if (headTicking) return;
+    headTicking = true;
+    requestAnimationFrame(updateHead);
+  };
+  window.addEventListener("scroll", queueHead, { passive: true });
+  window.addEventListener("resize", queueHead);
+  /* Keyboard or assistive focus inside the header brings it back. */
+  siteHead.addEventListener("focusin", function () {
+    document.body.classList.remove("head-hidden");
+  });
+
   var defaultPlace = "";
 
   /* The transparent layer over photographs receives right
@@ -318,6 +358,8 @@
     lastFocus = document.activeElement;
     savedScrollX = window.scrollX;
     savedScrollY = window.scrollY;
+    document.body.classList.remove("head-hidden");
+    lastScrollY = savedScrollY;
     show(index);
     document.body.classList.add("lightbox-open");
     lightbox.hidden = false;
